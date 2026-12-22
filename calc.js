@@ -1,8 +1,29 @@
-export default function calc(expression) {
+
+//i will need to learn Lexing, Parsing and Evaluation
+function calc(expression) {
     //lets say that the expression is 67+12*5
     //this function must return 127 without using eval();
+
 }
 
 
-//right now, the output is undefined
-console.log(calc('67+12*5'));
+
+const tokenTypes = ['Number', 'Identifier', 'Symbol', 'Stop'];
+const Identifiers = ['+', '-', '*', '/', '(', ')'];
+//identifiers does not matter dor this project im pretty sure
+
+//thats why i don't need a numbers array
+// console.log(typeof (21.111321345678968543246789)) //returns number
+
+
+
+//expression = 67+12*5
+function tokenizer(expression) {
+    const map = new Map();
+    for (let i = 0; i < expression.length; i++) {
+        //test
+        map.set(expression[i], tokenTypes[0]);
+        console.log(`Token: ${map.get(expression[i])}(${expression[i]})`)
+    }
+}
+tokenizer('Hello, World')
