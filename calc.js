@@ -19,11 +19,12 @@ const Identifiers = ['+', '-', '*', '/', '(', ')'];
 
 //expression = 67+12*5
 function tokenizer(expression) {
+    const fixedExpression = expression.replace(' ', '');
     const map = new Map();
-    for (let i = 0; i < expression.length; i++) {
+    for (let i = 0; i < fixedExpression.length; i++) {
         //test
-        map.set(expression[i], tokenTypes[0]);
-        console.log(`Token: ${map.get(expression[i])}(${expression[i]})`)
+        map.set(fixedExpression[i], tokenTypes[0]);
+        console.log(`Token: ${map.get(fixedExpression[i])}(${fixedExpression[i]})`)
     }
 }
 tokenizer('Hello, World')
